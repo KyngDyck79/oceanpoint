@@ -387,12 +387,14 @@
   <aside class="side">
     <div><p class="eyebrow">Talent file</p><h3 id="lbName" style="margin-top:10px"></h3></div>
     <dl id="lbStats"></dl>
-    <div class="nav">
-      <button class="btn sm" type="button" id="lbPrev">Prev</button>
-      <button class="btn sm" type="button" id="lbNext">Next</button>
+    <div class="lbsticky">
+      <div class="lbfoot">
+        <button class="btn ghost sm" type="button" id="lbPrev">&larr; Prev</button>
+        <span class="count" id="lbCount"></span>
+        <button class="btn ghost sm" type="button" id="lbNext">Next &rarr;</button>
+      </div>
+      <button class="btn sm block" type="button" data-goapp>Apply for the board</button>
     </div>
-    <div class="count" id="lbCount"></div>
-    <button class="btn ghost sm" type="button" data-goapp>Apply for the board</button>
   </aside>
 </div>
 
