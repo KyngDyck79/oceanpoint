@@ -167,7 +167,7 @@ section.blk{padding:clamp(48px,6vw,86px) 0;border-bottom:1px solid var(--line-so
 .lb .x{position:fixed;top:18px;right:18px;z-index:430;width:42px;height:42px;border-radius:50%;
   background:rgba(4,8,10,.82);border:1px solid var(--line);color:var(--paper);font-size:17px;cursor:pointer}
 .lb .x:hover{border-color:var(--paper)}
-.lbsticky{margin-top:auto;position:sticky;bottom:0;background:var(--ink-2);padding-top:16px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
+.lbsticky{margin-top:auto;position:sticky;bottom:0;background:var(--ink-2);padding-bottom:env(safe-area-inset-bottom);padding-top:16px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
 .lb .lbfoot{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .lb .lbfoot .btn{padding:0 12px;min-height:38px}
 .lb .count{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#aab8b6;white-space:nowrap}
@@ -381,7 +381,9 @@ input.bad,select.bad{border-color:var(--bad)}
   .steps{grid-template-columns:1fr 1fr}
   .roster{grid-template-columns:1fr 1fr}
   .lb.on{grid-template-columns:1fr}
-  .lb .side{border-left:0;border-top:1px solid var(--line)}
+  .lb .side{border-left:0;border-top:1px solid var(--line);overflow:visible}
+  .lb .stage{max-height:54vh}
+  .lb .side{padding-bottom:calc(28px + env(safe-area-inset-bottom))}
   .fgrid{grid-template-columns:1fr 1fr}
   .row{grid-template-columns:40px 1fr;row-gap:8px}
   .row .tag{grid-column:2;text-align:left}
