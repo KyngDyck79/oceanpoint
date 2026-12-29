@@ -76,6 +76,73 @@ document.addEventListener('click', e => {
   }
 });
 
+
+/* ---------- roster ---------- */
+const ROSTER = [
+  { s: 'delphine', n: 'Delphine Marsh', b: 'Runway & Fitting', h: "5'7\"", c: 'Myrtle Beach', img: 'img/roster/delphine.jpg' },
+  { s: 'imani', n: 'Imani Cole', b: 'Swim & Resort', h: "5'10\"", c: 'Charlotte', img: 'img/roster/imani.jpg' },
+  { s: 'hana', n: 'Hana Sato', b: 'Editorial & Print', h: "5'7\"", c: 'Savannah', img: 'img/roster/hana.jpg' },
+  { s: 'rae', n: 'Rae Okafor', b: 'Film & Movement', h: "5'8\"", c: 'Charleston', img: 'img/roster/rae.jpg' },
+  { s: 'aaliyah', n: 'Aaliyah Mensah', b: 'Swim & Resort', h: "5'9\"", c: 'Atlanta', img: 'img/roster/aaliyah.jpg' },
+  { s: 'tessa', n: 'Tessa Blaire', b: 'Beauty & Portrait', h: "5'6\"", c: 'Raleigh', img: 'img/roster/tessa.jpg' },
+  { s: 'nala', n: 'Nala Binet', b: 'Commercial & Catalog', h: "5'8\"", c: 'Jacksonville', img: 'img/roster/nala.jpg' },
+  { s: 'jiwoo', n: 'Ji-woo Park', b: 'Location & Travel', h: "5'6\"", c: 'Nassau', img: 'img/roster/jiwoo.jpg' },
+  { s: 'wren', n: 'Wren Halloway', b: 'Film & Movement', h: "5'8\"", c: 'Charleston', img: 'img/roster/wren.jpg' },
+  { s: 'nia', n: 'Nia Adeyemi', b: 'Editorial & Print', h: "5'9\"", c: 'Orlando', img: 'img/roster/nia.jpg' },
+  { s: 'amara', n: 'Amara Kone', b: 'Swim & Resort', h: "5'7\"", c: 'Miami', img: 'img/roster/amara.jpg' },
+  { s: 'kira', n: 'Kira Tanaka', b: 'Brand Ambassador', h: "5'5\"", c: 'Orlando', img: 'img/roster/kira.jpg' }
+];
+
+const grid = $('#roster-grid');
+if (grid) {
+  grid.innerHTML = ROSTER.map((m, i) => `
+    <button class="card" type="button" data-i="${i}">
+      <span class="flip">View set</span>
+      <img src="${m.img}" alt="${m.n}" loading="${i < 8 ? 'eager' : 'lazy'}" decoding="async">
+      <span class="meta"><b>${m.n}</b><span>${m.b} · ${m.h}</span></span>
+    </button>`).join('');
+}
+
+const lb = $('#lb');
+let lbI = 0;
+
+function openLb(i) {
+  lbI = (i + ROSTER.length) % ROSTER.length;
+  const m = ROSTER[lbI];
+  $('#lbName').textContent = m.n;
+  $('#lbCount').textContent = `${lbI + 1} of ${ROSTER.length}`;
+  $('#lbStats').innerHTML = [
+    ['Height', m.h], ['Based', m.c], ['Board', m.b], ['Status', 'Open for casting']
+  ].map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
+  $('#lbImg').src = m.img;
+  lb.classList.add('on');
+  lb.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeLb() {
+  lb.classList.remove('on');
+  lb.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+}
+
+if (grid) {
+  grid.addEventListener('click', e => {
+    const c = e.target.closest('[data-i]');
+    if (c) openLb(+c.dataset.i);
+  });
+  $('#lbClose').addEventListener('click', closeLb);
+  $('#lbPrev').addEventListener('click', () => openLb(lbI - 1));
+  $('#lbNext').addEventListener('click', () => openLb(lbI + 1));
+  lb.addEventListener('click', e => { if (e.target === lb || e.target.classList.contains('stage')) closeLb(); });
+  document.addEventListener('keydown', e => {
+    if (!lb.classList.contains('on')) return;
+    if (e.key === 'Escape') closeLb();
+    if (e.key === 'ArrowLeft') openLb(lbI - 1);
+    if (e.key === 'ArrowRight') openLb(lbI + 1);
+  });
+}
+
 /* ---------- validation ---------- */
 function bail(el, on, msg) {
   const f = el.closest('.field') || el.parentElement;
