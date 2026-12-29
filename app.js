@@ -154,6 +154,7 @@ function bail(el, on, msg) {
 
 const val = id => ($('#' + id)?.value || '').trim();
 const digits = s => s.replace(/\D/g, '');
+const isImg = f => !f ? false : (f.type.startsWith('image') || /\.(jpe?g|png|webp|heic|heif|gif|avif|bmp)$/i.test(f.name || ''));
 
 function luhn(num) {
   const d = digits(num);
@@ -242,7 +243,7 @@ function validate(step) {
     ok = bail($('#eyes'), !val('eyes')) && ok;
     ok = bail($('#board'), !val('board')) && ok;
     ok = bail($('#bio'), !val('bio')) && ok;
-    const few = state.shots.filter(s => s.type.startsWith('image')).length < 3;
+    const few = state.shots.filter(s => isImg(s.file)).length < 3;
     $('#pErr').classList.toggle('on', few);
     ok = !few && ok;
   }
@@ -442,13 +443,13 @@ function renderShots() {
   state.shots.forEach((s, i) => {
     const d = document.createElement('div');
     d.className = 'pthumb';
-    d.innerHTML = `${s.type.startsWith('image')
+    d.innerHTML = `${isImg(s.file)
       ? `<img src="${s.url}" alt="">`
       : `<video src="${s.url}" muted playsinline></video><span class="vb">Video</span>`}
       <button class="x" type="button" data-shot="${i}">×</button>`;
     grid.appendChild(d);
   });
-  const n = state.shots.filter(s => s.type.startsWith('image')).length;
+  const n = state.shots.filter(s => isImg(s.file)).length;
   $('#pcount').textContent = state.shots.length;
   $('#pErr').classList.toggle('on', n < 3);
 }
@@ -483,7 +484,7 @@ function buildReview() {
     ['Stats', `${val('height')} · dress ${val('measure')} · shoe ${val('shoe')} · ${val('hair')} hair · ${val('eyes')} eyes`],
     ['Board', val('board')],
     ['Bio', val('bio')],
-    ['Portfolio', `${state.shots.length} item(s) — ${state.shots.filter(s => s.type.startsWith('image')).length} photo(s)`]
+    ['Portfolio', `${state.shots.length} item(s) — ${state.shots.filter(s => isImg(s.file)).length} photo(s)`]
   ];
   $('#review').innerHTML = '<dl class="rev">' + rows.map(([k, v]) =>
     `<div class="r"><dt>${k}</dt><dd class="${v ? '' : 'empty'}">${v ? esc(v) : 'not provided'}</dd></div>`).join('') + '</dl>';
@@ -563,7 +564,7 @@ async function submit() {
     [state.files.idSelfie, 'Selfie holding ID'],
     [state.files.video, 'Verification video']
   ].filter(([f]) => f);
-  state.shots.forEach((s, i) => queue.push([s.file, `Portfolio ${i + 1}${s.type.startsWith('video') ? ' (video)' : ''}`]));
+  state.shots.forEach((s, i) => queue.push([s.file, `Portfolio ${i + 1}${isImg(s.file) ? '' : ' (video)'}`]));
 
   let done = 0;
   const total = queue.length + 2;
