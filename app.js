@@ -86,7 +86,7 @@ const ROSTER = [
   { s: 'aaliyah', n: 'Aaliyah Mensah', b: 'Swim & Resort', h: "5'9\"", c: 'Atlanta', img: 'img/roster/aaliyah.jpg' },
   { s: 'tessa', n: 'Tessa Blaire', b: 'Beauty & Portrait', h: "5'6\"", c: 'Raleigh', img: 'img/roster/tessa.jpg' },
   { s: 'nala', n: 'Nala Binet', b: 'Commercial & Catalog', h: "5'8\"", c: 'Jacksonville', img: 'img/roster/nala.jpg' },
-  { s: 'jiwoo', n: 'Ji-woo Park', b: 'Location & Travel', h: "5'6\"", c: 'Nassau', img: 'img/roster/jiwoo.jpg' },
+  { s: 'jiwoo', n: 'Ji-woo Park', b: 'Location & Travel', h: "5'6\"", c: 'Little River', img: 'img/roster/jiwoo.jpg' },
   { s: 'wren', n: 'Wren Halloway', b: 'Film & Movement', h: "5'8\"", c: 'Charleston', img: 'img/roster/wren.jpg' },
   { s: 'nia', n: 'Nia Adeyemi', b: 'Editorial & Print', h: "5'9\"", c: 'Orlando', img: 'img/roster/nia.jpg' },
   { s: 'amara', n: 'Amara Kone', b: 'Swim & Resort', h: "5'7\"", c: 'Miami', img: 'img/roster/amara.jpg' },
