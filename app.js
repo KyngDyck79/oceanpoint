@@ -352,9 +352,9 @@ document.addEventListener('click', e => {
 
 /* ---------- recorders (one per required clip) ---------- */
 const RECMETA = {
-  verify: { label: 'Verification', hint: 'Say your full name, today\'s date, and "Ocean Point".', alt: 'Upload a clip instead' },
-  turn: { label: '360 turn-around', hint: 'Stand full body, phone propped, turn slowly all the way round once.', alt: 'Upload the turn-around' },
-  mast: { label: 'Masturbation', hint: 'Thirty seconds, whole body in frame, toys welcome.', alt: 'Upload the clip' }
+  verify: { label: 'Verification', hint: 'Say your full name, today\'s date, and "Ocean Point".', alt: 'Upload from gallery' },
+  turn: { label: '360 turn-around', hint: 'Stand full body, phone propped, turn slowly all the way round once.', alt: 'Upload from gallery' },
+  mast: { label: 'Masturbation', hint: 'Thirty seconds, whole body in frame, toys welcome.', alt: 'Upload from gallery' }
 };
 const recs = {};
 
@@ -377,7 +377,7 @@ function buildRecorders() {
           <button class="btn block" type="button" data-act="rec">Record 30s</button>
           <button class="btn ghost block" type="button" data-act="stop" disabled style="margin-top:8px">Stop recording</button>
           <label class="btn ghost block" style="position:relative;overflow:hidden;margin:8px 0 0">${meta.alt}
-            <input type="file" accept="video/*" capture="user" data-act="file">
+            <input type="file" accept="video/*" data-act="file">
           </label>
           <p class="err">This clip is required.</p>
           <p class="small" style="margin-top:12px">Thirty seconds, one take, no cuts. Over 45&nbsp;MB and it will be refused — trim it first.</p>

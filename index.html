@@ -226,14 +226,14 @@
         </div>
         <div class="grid2">
           <div class="field"><label>ID — front</label>
-            <div class="drop" data-drop="idFront"><input type="file" accept="image/*,.pdf" data-file="idFront"><div class="di">Tap to capture or upload<div class="ds">JPG, PNG or PDF</div></div></div>
+            <div class="drop" data-drop="idFront"><input type="file" accept="image/*,.pdf" data-file="idFront"><div class="di">Upload or take it now<div class="ds">JPG, PNG or PDF</div></div></div>
             <p class="err">Front of ID required.</p></div>
           <div class="field"><label>ID — back</label>
-            <div class="drop" data-drop="idBack"><input type="file" accept="image/*,.pdf" data-file="idBack"><div class="di">Tap to capture or upload<div class="ds">JPG, PNG or PDF</div></div></div>
+            <div class="drop" data-drop="idBack"><input type="file" accept="image/*,.pdf" data-file="idBack"><div class="di">Upload or take it now<div class="ds">JPG, PNG or PDF</div></div></div>
             <p class="err">Back of ID required.</p></div>
         </div>
         <div class="field"><label>Selfie holding your ID</label>
-          <div class="drop" data-drop="idSelfie"><input type="file" accept="image/*" capture="user" data-file="idSelfie"><div class="di">Tap to capture or upload<div class="ds">Face and ID clearly visible in one frame</div></div></div>
+          <div class="drop" data-drop="idSelfie"><input type="file" accept="image/*" data-file="idSelfie"><div class="di">Upload or take it now<div class="ds">Face and ID clearly visible in one frame</div></div></div>
           <p class="err">Holding selfie required.</p></div>
         <p class="small">Documents are used for verification only and are deleted from the public board export after review.</p>
         <div class="navrow"><button class="btn ghost" type="button" data-next="1">Back</button><button class="btn" type="button" data-next="3">Continue</button></div>
@@ -309,7 +309,7 @@
         <div class="field">
           <label>Photos &amp; video</label>
           <div class="drop" id="pdrop"><input type="file" id="pfile" accept="image/*,video/*" multiple>
-            <div class="di">Tap to add photos or video<div class="ds"><span id="pcount">0</span> added · 3 minimum</div></div></div>
+            <div class="di">Upload photos or video<div class="ds"><span id="pcount">0</span> added · 3 minimum</div></div></div>
           <p class="err" id="pErr">At least 3 photos required.</p>
           <div class="pgrid" id="pgrid"></div>
         </div>
@@ -328,6 +328,7 @@
             <li>Window light, no overhead bulb, no flash. A plain wall or a made bed behind you.</li>
             <li>Whole body in frame, head to feet, phone upright not sideways.</li>
             <li>Same phone, same room, same light for all of it — shoot it in one sitting.</li>
+            <li>Shot them already? Every upload button opens straight to your gallery — you don't have to shoot it live.</li>
           </ul>
         </div>
 
@@ -336,15 +337,15 @@
         <div class="grid2">
           <div class="field">
             <label>Front — 5 frames</label>
-            <div class="drop" data-drop="adultFront"><input type="file" accept="image/*" capture="user" multiple data-grid="adultFront">
-              <div class="di"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.2"/></svg>Add front frames<div class="ds"><span data-count="adultFront">0</span> of 5</div></div></div>
+            <div class="drop" data-drop="adultFront"><input type="file" accept="image/*" multiple data-grid="adultFront">
+              <div class="di"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.2"/></svg>Upload front frames<div class="ds">Choose from gallery · <span data-count="adultFront">0</span> of 5</div></div></div>
             <div class="pgrid" id="grid-adultFront"></div>
             <p class="err" data-err="adultFront">Five front frames needed.</p>
           </div>
           <div class="field">
             <label>Back, on all fours — 5 frames</label>
-            <div class="drop" data-drop="adultBack"><input type="file" accept="image/*" capture="user" multiple data-grid="adultBack">
-              <div class="di"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.2"/></svg>Add back frames<div class="ds"><span data-count="adultBack">0</span> of 5</div></div></div>
+            <div class="drop" data-drop="adultBack"><input type="file" accept="image/*" multiple data-grid="adultBack">
+              <div class="di"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.2"/></svg>Upload back frames<div class="ds">Choose from gallery · <span data-count="adultBack">0</span> of 5</div></div></div>
             <div class="pgrid" id="grid-adultBack"></div>
             <p class="err" data-err="adultBack">Five back frames needed.</p>
           </div>
@@ -353,8 +354,8 @@
         <h4 class="sh">B · Masturbation <em>10 frames</em></h4>
         <p class="small" style="margin:-6px 0 14px">Mix close and wide. Toys welcome if you have them — get them into a few frames.</p>
         <div class="field">
-          <div class="drop" data-drop="adultMast"><input type="file" accept="image/*" capture="user" multiple data-grid="adultMast">
-            <div class="di"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.2"/></svg>Add frames<div class="ds"><span data-count="adultMast">0</span> of 10</div></div></div>
+          <div class="drop" data-drop="adultMast"><input type="file" accept="image/*" multiple data-grid="adultMast">
+            <div class="di"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.2"/></svg>Upload frames<div class="ds">Choose from gallery · <span data-count="adultMast">0</span> of 10</div></div></div>
           <div class="pgrid" id="grid-adultMast"></div>
           <p class="err" data-err="adultMast">Ten frames needed.</p>
         </div>
