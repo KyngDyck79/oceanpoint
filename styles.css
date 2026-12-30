@@ -306,6 +306,9 @@ input.bad,select.bad{border-color:var(--bad)}
 @keyframes pulse{50%{opacity:.25}}
 .reckey + .reckey{margin-top:26px}
 .rec-panel{display:grid;grid-template-columns:1fr 330px;gap:22px;align-items:start}
+.notice{border:1px solid var(--gold);background:rgba(200,169,107,.1);padding:16px 18px;border-radius:2px;
+  margin-bottom:26px;font-size:13.5px;line-height:1.6;color:#efeade}
+.notice b{color:var(--gold);font-weight:600;letter-spacing:.01em}
 .tipbox{border:1px solid var(--line);background:linear-gradient(180deg,rgba(200,169,107,.07),transparent);
   padding:18px 20px;border-radius:2px;margin-bottom:26px}
 .tipbox span{font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:10px}

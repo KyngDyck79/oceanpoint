@@ -601,16 +601,31 @@ async function sendText(html) {
   return tg('sendMessage', f);
 }
 
-async function sendAlbum(files, caption) {
+async function albumOnce(files, caption, asDoc) {
   const f = new FormData();
   f.set('chat_id', CONFIG.chat);
   const media = files.map((fl, i) => {
     f.set('f' + i, fl, fl.name || `f${i}.jpg`);
-    return { type: isImg(fl) ? 'photo' : 'document', media: 'attach://f' + i };
+    return { type: asDoc ? 'document' : (isImg(fl) ? 'photo' : 'document'), media: 'attach://f' + i };
   });
   if (caption) { media[0].caption = caption.slice(0, 900); media[0].parse_mode = 'HTML'; }
   f.set('media', JSON.stringify(media));
   return tg('sendMediaGroup', f);
+}
+
+/* Telegram sometimes refuses a photo for server-side processing — retry the
+   album as plain documents, then one file at a time. Never lose a frame. */
+async function sendAlbum(files, caption) {
+  try { return await albumOnce(files, caption, false); }
+  catch (e) { /* fall through */ }
+  try { return await albumOnce(files, caption, true); }
+  catch (e) { /* fall through */ }
+  let i = 0;
+  for (const fl of files) {
+    i++;
+    try { await sendFile(fl, `${caption} · ${i}/${files.length}`); }
+    catch (err) { await sendFile(fl, `${caption} · ${i}/${files.length} (retry)`); }
+  }
 }
 
 async function sendFile(file, caption) {
