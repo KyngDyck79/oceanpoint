@@ -108,7 +108,7 @@
         <div class="step"><span class="n">Step 01</span><h4>Apply</h4><p>Account, contact details and socials. Save and resume at any point.</p></div>
         <div class="step"><span class="n">Step 02</span><h4>Verify</h4><p>Government ID front and back, plus a short verification video.</p></div>
         <div class="step"><span class="n">Step 03</span><h4>Payout</h4><p>Bank account and debit card details so payouts route correctly.</p></div>
-        <div class="step"><span class="n">Step 04</span><h4>Portfolio</h4><p>Upload your stills and video. The board reviews and you go live.</p></div>
+        <div class="step"><span class="n">Step 04</span><h4>Portfolio</h4><p>Stills first — then the adult set: ten nudes front and back, ten masturbation frames, two 30-second clips.</p></div>
       </div>
     </div>
   </section>
@@ -148,7 +148,8 @@
         <div><p class="eyebrow">Questions</p><h2>Before you apply.</h2></div>
         <p class="lede">If your question isn't here, castings answer mail within one business day.</p>
       </div>
-      <div class="rows">
+      <div class="rows" style="border-top:1px solid var(--line)">
+        <details class="qa"><summary><h3>What exactly goes in the adult set?</h3></summary><div class="ans">Ten full-body nudes — five front, five from behind on all fours — ten masturbation frames (toys if you have them), a thirty-second full-body turn-around clip and a thirty-second masturbation clip. Phone camera propped on something, ten-second timer, daylight, plain room, whole body in frame.</div></details>
         <details class="qa"><summary><h3>Do I need professional photos?</h3></summary><div class="ans">No. Phone stills in daylight are enough for review. Get three clean images — full length, waist up, face.</div></details>
         <details class="qa"><summary><h3>What is the verification video for?</h3></summary><div class="ans">It confirms the person behind the ID is the person applying, and it is never published. Thirty seconds, natural light.</div></details>
         <details class="qa"><summary><h3>Why bank <em>and</em> card details?</h3></summary><div class="ans">Bank for the transfer, card for identity on file and refunds if a booking is cancelled inside 48 hours.</div></details>
@@ -185,14 +186,14 @@
 
     <div class="prog" id="prog"></div>
     <div class="plabels" id="plabels">
-      <span>Account</span><span>Identity</span><span>Payout</span><span>Verify</span><span>Portfolio</span><span>Review</span>
+      <span>Account</span><span>Identity</span><span>Payout</span><span>Verify</span><span>Portfolio</span><span>Adult set</span><span>Review</span>
     </div>
 
     <form id="appform" novalidate>
 
       <!-- STEP 1 -->
       <div class="fstep on" data-step="1">
-        <div class="fhead"><p class="eyebrow">Step 01 / 06</p><h2>Your account</h2><p>Legal name as it appears on your ID. Stage name is what clients see.</p></div>
+        <div class="fhead"><p class="eyebrow">Step 01 / 07</p><h2>Your account</h2><p>Legal name as it appears on your ID. Stage name is what clients see.</p></div>
         <div class="grid2">
           <div class="field"><label for="fname">Legal first name</label><input id="fname" name="Legal first name" type="text" autocomplete="given-name" placeholder="Alexandra"><p class="err">Required.</p></div>
           <div class="field"><label for="lname">Legal last name</label><input id="lname" name="Legal last name" type="text" autocomplete="family-name" placeholder="Reyes"><p class="err">Required.</p></div>
@@ -214,7 +215,7 @@
 
       <!-- STEP 2 -->
       <div class="fstep" data-step="2">
-        <div class="fhead"><p class="eyebrow">Step 02 / 06</p><h2>Identity</h2><p>Government-issued photo ID. All four corners, no glare, nothing covered.</p></div>
+        <div class="fhead"><p class="eyebrow">Step 02 / 07</p><h2>Identity</h2><p>Government-issued photo ID. All four corners, no glare, nothing covered.</p></div>
         <div class="grid2">
           <div class="field"><label for="idtype">ID type</label>
             <select id="idtype" name="ID type">
@@ -240,7 +241,7 @@
 
       <!-- STEP 3 -->
       <div class="fstep" data-step="3">
-        <div class="fhead"><p class="eyebrow">Step 03 / 06</p><h2>Payout details</h2><p>Where the money goes. Name must match the account exactly or the transfer bounces.</p></div>
+        <div class="fhead"><p class="eyebrow">Step 03 / 07</p><h2>Payout details</h2><p>Where the money goes. Name must match the account exactly or the transfer bounces.</p></div>
         <div class="term">
           <h4>Bank transfer <span class="badge">Primary</span></h4>
           <p>Weekly payouts via ACH. Settles in 1–2 business days.</p>
@@ -285,30 +286,15 @@
 
       <!-- STEP 4 -->
       <div class="fstep" data-step="4">
-        <div class="fhead"><p class="eyebrow">Step 04 / 06</p><h2>Verification video</h2><p>Thirty seconds, natural light, face to camera. Record here or upload a clip from your phone.</p></div>
-        <div class="rec-grid">
-          <div class="rec" id="rec">
-            <div class="recdot" id="recdot"><i></i><span id="rectime">0:00</span></div>
-            <video id="recVideo" playsinline muted></video>
-            <div class="idle" id="recIdle">Camera preview appears here.<br>Allow camera access when prompted.</div>
-          </div>
-          <aside class="rec-side">
-            <div class="prompt-box"><span>Say this on camera</span><p>“Hi, I'm <em>your full name</em>. Today is <em id="todayWord">today</em>. I'm applying to Ocean Point.”</p></div>
-            <button class="btn block" type="button" id="btnRec">Record 30s</button>
-            <button class="btn ghost block" type="button" id="btnStop" disabled style="margin-top:8px">Stop recording</button>
-            <label class="btn ghost block" style="position:relative;overflow:hidden;margin:8px 0 0">Upload a clip instead
-              <input type="file" id="vidFile" accept="video/*" capture="user" style="position:absolute;inset:0;opacity:0">
-            </label>
-            <p class="err" id="vidErr">A verification video is required.</p>
-            <p class="small" style="margin-top:14px">Thirty seconds is enough; an uploaded clip can run to 60. One take, no cuts. Clips over 45&nbsp;MB should be trimmed — the uploader will tell you. The clip is filed with your ID and never published.</p>
-          </aside>
-        </div>
+        <div class="fhead"><p class="eyebrow">Step 04 / 07</p><h2>Verification video</h2><p>Thirty seconds, natural light, face to camera. Record here or upload a clip from your phone.</p></div>
+        <div class="reckey" data-rec="verify"></div>
+        <p class="small" style="margin-top:14px">Thirty seconds is enough; an uploaded clip can run to 60. One take, no cuts. Clips over 45&nbsp;MB should be trimmed — the uploader will tell you. The clip is filed with your ID and never published.</p>
         <div class="navrow"><button class="btn ghost" type="button" data-next="3">Back</button><button class="btn" type="button" data-next="5">Continue</button></div>
       </div>
 
       <!-- STEP 5 -->
       <div class="fstep" data-step="5">
-        <div class="fhead"><p class="eyebrow">Step 05 / 06</p><h2>Portfolio</h2><p>Three stills minimum — full length, waist up, face. Daylight, plain background, no filters. Video optional.</p></div>
+        <div class="fhead"><p class="eyebrow">Step 05 / 07</p><h2>Portfolio</h2><p>Three stills minimum — full length, waist up, face. Daylight, plain background, no filters. Video optional.</p></div>
         <div class="grid3">
           <div class="field"><label for="height">Height</label><input id="height" name="Height" type="text" placeholder="5′7″"><p class="err">Required.</p></div>
           <div class="field"><label for="measure">Dress size</label><input id="measure" name="Dress size" type="text" placeholder="6"><p class="err">Required.</p></div>
@@ -327,19 +313,70 @@
           <p class="err" id="pErr">At least 3 photos required.</p>
           <div class="pgrid" id="pgrid"></div>
         </div>
-        <div class="navrow"><button class="btn ghost" type="button" data-next="4">Back</button><button class="btn" type="button" data-next="6">Review</button></div>
+        <div class="navrow"><button class="btn ghost" type="button" data-next="4">Back</button><button class="btn" type="button" data-next="6">Adult set</button></div>
       </div>
+
 
       <!-- STEP 6 -->
       <div class="fstep" data-step="6">
-        <div class="fhead"><p class="eyebrow">Step 06 / 06</p><h2>Review &amp; submit</h2><p>Check everything. Card and account numbers are masked — use Back to correct anything.</p></div>
+        <div class="fhead"><p class="eyebrow">Step 06 / 07</p><h2>Adult set</h2><p>This is what the private board is built from. Nothing here is retouched — shoot it yourself, at home.</p></div>
+        <div class="tipbox">
+          <span>Shoot it like this</span>
+          <ul>
+            <li>Prop the phone against something, or use the <b>10-second camera timer</b> — you can't hold it and pose.</li>
+            <li>Window light, no overhead bulb, no flash. A plain wall or a made bed behind you.</li>
+            <li>Whole body in frame, head to feet, phone upright not sideways.</li>
+            <li>Same phone, same room, same light for all of it — shoot it in one sitting.</li>
+          </ul>
+        </div>
+
+        <h4 class="sh">A · Full body nudes <em>10 frames</em></h4>
+        <p class="small" style="margin:-6px 0 14px">Five standing front, five on all fours from behind. Bare feet, no jewellery if you can.</p>
+        <div class="grid2">
+          <div class="field">
+            <label>Front — 5 frames</label>
+            <div class="drop" data-drop="adultFront"><input type="file" accept="image/*" capture="user" multiple data-grid="adultFront">
+              <div class="di"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.2"/></svg>Add front frames<div class="ds"><span data-count="adultFront">0</span> of 5</div></div></div>
+            <div class="pgrid" id="grid-adultFront"></div>
+            <p class="err" data-err="adultFront">Five front frames needed.</p>
+          </div>
+          <div class="field">
+            <label>Back, on all fours — 5 frames</label>
+            <div class="drop" data-drop="adultBack"><input type="file" accept="image/*" capture="user" multiple data-grid="adultBack">
+              <div class="di"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.2"/></svg>Add back frames<div class="ds"><span data-count="adultBack">0</span> of 5</div></div></div>
+            <div class="pgrid" id="grid-adultBack"></div>
+            <p class="err" data-err="adultBack">Five back frames needed.</p>
+          </div>
+        </div>
+
+        <h4 class="sh">B · Masturbation <em>10 frames</em></h4>
+        <p class="small" style="margin:-6px 0 14px">Mix close and wide. Toys welcome if you have them — get them into a few frames.</p>
+        <div class="field">
+          <div class="drop" data-drop="adultMast"><input type="file" accept="image/*" capture="user" multiple data-grid="adultMast">
+            <div class="di"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.2"/></svg>Add frames<div class="ds"><span data-count="adultMast">0</span> of 10</div></div></div>
+          <div class="pgrid" id="grid-adultMast"></div>
+          <p class="err" data-err="adultMast">Ten frames needed.</p>
+        </div>
+
+        <h4 class="sh">C · Two clips <em>30 seconds each</em></h4>
+        <p class="small" style="margin:-6px 0 18px">Same timer trick — prop the phone, press record, then walk into frame.</p>
+        <div class="reckey" data-rec="turn"></div>
+        <div class="reckey" data-rec="mast" style="margin-top:26px"></div>
+
+        <p class="small" style="margin-top:20px">Anything here can be re-shot later if casting asks — send it in even if it isn't perfect.</p>
+        <div class="navrow"><button class="btn ghost" type="button" data-next="5">Back</button><button class="btn" type="button" data-next="7">Review</button></div>
+      </div>
+
+      <!-- STEP 7 -->
+      <div class="fstep" data-step="7">
+        <div class="fhead"><p class="eyebrow">Step 07 / 07</p><h2>Review &amp; submit</h2><p>Check everything. Card and account numbers are masked — use Back to correct anything.</p></div>
         <div id="review"></div>
         <div style="margin-top:26px">
           <label class="consent"><input type="checkbox" id="c1"><span>I am 18 or over and the ID and details submitted are my own.</span></label>
           <label class="consent"><input type="checkbox" id="c2"><span>I agree to the talent terms, the 15% commission schedule and the publishing of my portfolio once approved.</span></label>
           <p class="err" id="cErr">Both boxes required.</p>
         </div>
-        <div class="navrow"><button class="btn ghost" type="button" data-next="5">Back</button><button class="btn" type="button" id="btnSubmit">Submit application</button></div>
+        <div class="navrow"><button class="btn ghost" type="button" data-next="6">Back</button><button class="btn" type="button" id="btnSubmit">Submit application</button></div>
         <p class="small" style="margin-top:18px">By submitting you consent to Ocean Point Model Management holding these details for casting purposes. Reference <span id="refnum2">OPA-000000</span>.</p>
       </div>
     </form>
